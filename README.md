@@ -29,6 +29,8 @@ monospace type. No gradients, no soft curves, no stock-photo nature.
 |---|---|
 | GitHub org avatar | `png/social/github-avatar-500.png` |
 | GitHub social preview, link previews | `png/social/falkoss-social-1280x640.png` |
+| LinkedIn Page | `png/social/linkedin-logo-400.png` (logo), `png/social/linkedin-cover-3024x512.png` (cover; bottom left stays empty for the logo) |
+| Personal LinkedIn profiles | `png/social/linkedin-profile-banner-3168x792.png` (banner; bottom left stays empty for the photo) |
 | Website head (falkoss.org) | `web/` – favicon.svg (follows light/dark), favicon.ico, apple-touch-icon.png, icon-192/512.png, social.png, site.webmanifest, the lockup and mark; `web/projects/falkoss-labs.png` for the project list |
 | Headers, documents on dark / light | `svg/falkoss-lockup-on-dark.svg`, `-on-light.svg` (PNG: `png/lockup/`) |
 | Wordmark alone | `svg/falkoss-wordmark-on-dark.svg`, `-on-light.svg` |

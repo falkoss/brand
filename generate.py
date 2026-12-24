@@ -173,6 +173,43 @@ def social():
                f'<rect x="562" y="492" width="16" height="30" fill="{FALCON}"/>')
 
 
+def linkedin_cover(w=3024, h=512):
+    """LinkedIn Page cover, twice the recommended 1512×256. The Page logo covers the bottom left, so that part stays
+    empty. No falcon: the logo next to it already shows it – only the lake, running out of the picture on the right."""
+    body, _ = wordmark_body()
+    x, fs, u = 0.34 * w, 0.088 * h, h / 512
+    # the lake of the mark: a flat line with one pulse, and a shorter line below
+    pulse = [(0, 0), (260, 0), (308, -28), (404, 28), (500, -28), (596, 28), (644, 0), (1100, 0)]
+    pts = " ".join(f"{0.73 * w + a * u:.0f},{0.50 * h + b * u:.0f}" for a, b in pulse)
+    lines = (f'<g fill="none" stroke="{LAKE}" stroke-width="{16 * u:.0f}" stroke-linejoin="miter">'
+             f'<polyline points="{pts}"/>'
+             f'<line x1="{0.73 * w + 260 * u:.0f}" y1="{0.62 * h:.0f}" x2="{w}" y2="{0.62 * h:.0f}"/></g>')
+    return svg(f"0 0 {w} {h}", f'<rect width="{w}" height="{h}" fill="{NIGHT}"/>' + grid(w, h, h / 8, 2) + lines
+               + f'<text x="{x:.0f}" y="{0.20 * h:.0f}" {MONO} font-size="{0.8 * fs:.0f}" fill="{REED}">$ whoami</text>'
+               + f'<g transform="translate({x:.0f} {0.25 * h:.0f}) scale({0.0027 * h:.3f})">{body}</g>'
+               + f'<text x="{x:.0f}" y="{0.705 * h:.0f}" {MONO} font-size="{fs:.0f}" fill="{MIST}">'
+                 'Falcon Lake Open Source Software</text>'
+               + f'<text x="{x:.0f}" y="{0.845 * h:.0f}" {MONO} font-size="{fs:.0f}" fill="{REED}">'
+                 '// free software from Falkensee</text>')
+
+
+def linkedin_profile_banner(w=3168, h=792):
+    """Banner for the founders' personal LinkedIn profiles, twice the recommended 1584×396. The profile photo covers
+    the bottom left, so everything sits on the right; here the falcon is shown, the photo next to it is a person."""
+    body, ww = wordmark_body()
+    u = h / 792
+    x, fs = 0.60 * w, 0.056 * h
+    k = 2.55 * u
+    return svg(f"0 0 {w} {h}", f'<rect width="{w}" height="{h}" fill="{NIGHT}"/>' + grid(w, h, h / 8, 2)
+               + place(mark(), MARK_BOX, 0.46 * w, 0.47 * h, 0.19 * w)
+               + f'<text x="{x:.0f}" y="{0.25 * h:.0f}" {MONO} font-size="{0.85 * fs:.0f}" fill="{REED}">$ whoami</text>'
+               + f'<g transform="translate({x:.0f} {0.30 * h:.0f}) scale({k:.3f})">{body}</g>'
+               + f'<text x="{x:.0f}" y="{0.735 * h:.0f}" {MONO} font-size="{fs:.0f}" fill="{MIST}">'
+                 'Falcon Lake Open Source Software</text>'
+               + f'<text x="{x:.0f}" y="{0.825 * h:.0f}" {MONO} font-size="{fs:.0f}" fill="{REED}">'
+                 '// free software from Falkensee</text>')
+
+
 # --- wallpapers ------------------------------------------------------------------------------------------------------
 
 MONO = 'font-family="SF Mono, Menlo, Consolas, monospace"'
@@ -431,6 +468,8 @@ def main():
             shutil.rmtree(d)   # generated output only
     files = {
         "falkoss-icon.svg": icon(),
+        "falkoss-linkedin-cover-3024x512.svg": linkedin_cover(),
+        "falkoss-linkedin-profile-banner-3168x792.svg": linkedin_profile_banner(),
         "falkoss-icon-square.svg": icon(rounded=False),
         "falkoss-icon-small.svg": small_icon(),
         "falkoss-mark-on-dark.svg": svg("120 260 784 680", mark()),
@@ -466,6 +505,10 @@ def main():
         render(s(f"falkoss-lockup-{v}.svg"), os.path.join(PNG, "lockup", f"falkoss-lockup-{v}-1200.png"), 1200)
     render(s("falkoss-icon-square.svg"), os.path.join(PNG, "social", "github-avatar-500.png"), 500)
     render(s("falkoss-social-1280x640.svg"), os.path.join(PNG, "social", "falkoss-social-1280x640.png"), 1280, 640)
+    render(s("falkoss-icon-square.svg"), os.path.join(PNG, "social", "linkedin-logo-400.png"), 400)
+    render(s("falkoss-linkedin-cover-3024x512.svg"), os.path.join(PNG, "social", "linkedin-cover-3024x512.png"), 3024, 512)
+    render(s("falkoss-linkedin-profile-banner-3168x792.svg"),
+           os.path.join(PNG, "social", "linkedin-profile-banner-3168x792.png"), 3168, 792)
     render(s("falkoss-labs-icon-square.svg"), os.path.join(PNG, "social", "github-avatar-labs-500.png"), 500)
     for size in (256, 512, 1024):
         render(s("falkoss-labs-icon.svg"), os.path.join(PNG, "labs", f"falkoss-labs-icon-{size}.png"), size)
